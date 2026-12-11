@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreggEats | Catering for Weddings, B’nai Mitzvah &amp; Milestone Events</title>
+<meta name="description" content="GreggEats is a Royal Oak, Michigan catering company for weddings, bar and bat mitzvahs, and major milestone events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F6; --ink:#2A1420; --muted:#5E4853; --plum:#3B1530; --on-plum:#F6EDE8;
+  --gold:#8F6B1E; --gold-on-plum:#D9B866; --rose:#F1E4E0; --line:#D9C9C4; --field:#FFFFFF;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#190C14;--ink:#F3E9E6;--muted:#BCA8B1;--plum:#2A0F22;--gold:#D9B866;--rose:#26141F;--line:#4A2D3D;--field:#12080E;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#190C14;--ink:#F3E9E6;--muted:#BCA8B1;--plum:#2A0F22;--gold:#D9B866;--rose:#26141F;--line:#4A2D3D;--field:#12080E;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.75 "Jost","Helvetica Neue",Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--plum);z-index:30}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--plum);color:var(--on-plum)}
+.bar{display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto;padding:.7rem 1.5rem}
+.logo{font:italic 500 1.7rem "Cormorant Garamond",serif;text-decoration:none}
+nav{display:flex;gap:1.5rem;align-items:center;font-size:.95rem}
+nav a{text-decoration:none;opacity:.92}
+nav a:hover{color:var(--gold-on-plum)}
+nav a.call{border:1px solid var(--gold-on-plum);padding:.4rem 1.1rem;border-radius:999px;color:var(--gold-on-plum);opacity:1}
+@media(max-width:860px){nav a.hide{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:500 1rem "Jost",sans-serif;letter-spacing:.03em;padding:.7rem 2rem;text-decoration:none;border:1px solid var(--gold-on-plum);background:var(--gold-on-plum);color:#2A0F22;cursor:pointer}
+.btn:hover{background:transparent;color:var(--gold-on-plum)}
+.btn.ghost{background:transparent;color:var(--on-plum)}
+.btn.ghost:hover{color:var(--gold-on-plum)}
+.btn.dark{background:var(--plum);color:var(--on-plum);border-color:var(--plum)}
+.btn.dark:hover{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn.line:hover{background:var(--gold);color:var(--bg)}
+
+.hero{background:var(--plum);color:var(--on-plum);padding:2rem 1.2rem}
+.frame{position:relative;border:1px solid var(--gold-on-plum);padding:6rem 1.5rem 5rem;text-align:center}
+.frame::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,184,102,.45);pointer-events:none}
+.mono{width:70px;height:70px;margin:0 auto 1.4rem;border:1px solid var(--gold-on-plum);border-radius:50%;display:grid;place-items:center;font:italic 500 1.8rem "Cormorant Garamond",serif;color:var(--gold-on-plum)}
+.hero h1{font-style:italic;font-weight:400;font-size:clamp(3.6rem,15vw,11rem);letter-spacing:-.02em;line-height:.92}
+.hero .tag{font:italic 400 clamp(1.3rem,3.2vw,1.9rem)/1.35 "Cormorant Garamond",serif;max-width:30rem;margin:1.6rem auto 0}
+.hero .place{margin:.9rem 0 2.2rem;color:var(--gold-on-plum);font-size:.95rem;letter-spacing:.12em}
+.cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+  .frame{animation:frame 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .frame>*{animation:rise 1.6s .35s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes frame{from{clip-path:inset(0 50% 0 50%);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+  @keyframes rise{from{opacity:0;letter-spacing:.06em}to{opacity:1}}
+}
+
+.quick{background:var(--rose);border-bottom:1px solid var(--line)}
+.quick ul{list-style:none;margin:0;padding:1.1rem 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.4rem;font-size:.98rem;color:var(--muted)}
+.quick li::before{content:"\25C6";color:var(--gold);font-size:.6rem;margin-right:.6rem;vertical-align:middle}
+
+section{padding:5.5rem 0}
+h2{font-size:clamp(2.3rem,6vw,3.8rem);font-weight:400;font-style:italic;text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:34rem;margin:.9rem auto 0}
+.orn{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--gold);margin:1.3rem auto 0;max-width:14rem}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:var(--gold);opacity:.6}
+.orn i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.alt{background:var(--rose)}
+
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:2.4rem 0 1.8rem}
+.tab{font:500 .98rem "Jost",sans-serif;min-height:46px;padding:.55rem 1.3rem;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--plum);color:var(--on-plum);border-color:var(--plum)}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.item{background:var(--bg);border:1px solid var(--line);padding:1.6rem 1.5rem}
+.item h3{font-size:1.65rem;font-style:italic;margin-bottom:.4rem}
+.item p{margin:0;color:var(--muted);font-size:1rem}
+.js .panel[hidden]{display:none}
+.hint{text-align:center;margin-top:1.8rem;color:var(--muted)}
+.hint a{color:var(--ink);text-underline-offset:.2em}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3rem;text-align:center}
+.pillars h3{font-size:1.9rem;margin-bottom:.5rem}
+.pillars p{margin:0;color:var(--muted)}
+@media(max-width:760px){.pillars{grid-template-columns:1fr;gap:2rem}}
+
+.plan{max-width:44rem;margin:2.6rem auto 0;border:1px solid var(--gold);padding:.5rem}
+.plan-in{background:var(--bg);border:1px solid var(--line);padding:2rem 1.6rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.fields .full{grid-column:1/-1}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+label{display:block;font-weight:500;font-size:.95rem;margin-bottom:.3rem}
+input,select{width:100%;min-height:48px;padding:.6rem .8rem;font:400 1rem "Jost",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:2px}
+input:focus,select:focus{border-color:var(--gold)}
+.preview{margin-top:1.4rem;padding:1rem 1.1rem;background:var(--rose);border-left:3px solid var(--gold);font:italic 400 1.2rem/1.5 "Cormorant Garamond",serif}
+.plan .cta{margin-top:1.4rem;justify-content:flex-start}
+.note{font-size:.92rem;color:var(--muted);margin:1rem 0 0}
+#copied{color:var(--gold);font-size:.95rem;min-height:1.4em;margin:.5rem 0 0}
+
+.steps{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.steps b{display:block;font:italic 400 3rem/1 "Cormorant Garamond",serif;color:var(--gold);margin-bottom:.4rem}
+.steps strong{display:block;font:500 1.5rem "Cormorant Garamond",serif;margin-bottom:.2rem}
+.steps span{color:var(--muted);font-size:.98rem;display:block}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+.faq{max-width:44rem;margin:2.6rem auto 0;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:1.2rem 2.2rem 1.2rem 0;font:500 1.55rem "Cormorant Garamond",serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.2rem;top:.9rem;font:400 1.8rem "Jost",sans-serif;color:var(--gold)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 1.3rem;color:var(--muted)}
+
+.contact{background:var(--plum);color:var(--on-plum);text-align:center}
+.contact .orn{color:var(--gold-on-plum)}.contact .orn::before,.contact .orn::after{background:var(--gold-on-plum)}.contact .orn i{background:var(--gold-on-plum)}
+.phone{display:inline-block;font:italic 400 clamp(2.8rem,10vw,6rem)/1 "Cormorant Garamond",serif;color:var(--gold-on-plum);text-decoration:none;margin:2.2rem 0 1rem}
+.phone:hover{text-decoration:underline;text-underline-offset:.15em}
+address{font-style:normal;font-size:1.1rem;margin-bottom:2rem}
+footer{padding:1.6rem 0;text-align:center;font-size:.9rem;color:var(--muted)}
+
+.dock{display:none}
+@media(max-width:700px){
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:1px;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--gold-on-plum);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .dock a{background:var(--plum);color:var(--on-plum);text-align:center;text-decoration:none;font-weight:500;padding:.95rem .5rem;min-height:52px}
+  .dock a:first-child{color:var(--gold-on-plum)}
+  body{padding-bottom:4rem}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#top">GreggEats</a>
+    <nav aria-label="Main">
+      <a class="hide" href="#occasions">Occasions</a>
+      <a class="hide" href="#plan">Request a quote</a>
+      <a class="hide" href="#faq">Questions</a>
+      <a class="call" href="tel:+18102649399">Call us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="frame">
+      <div class="mono" aria-hidden="true">GE</div>
+      <h1>GreggEats</h1>
+      <p class="tag">Catering for weddings, bar and bat mitzvahs, and the days worth gathering for.</p>
+      <p class="place">Royal Oak, Michigan</p>
+      <div class="cta">
+        <a class="btn" href="#plan">Request a quote</a>
+        <a class="btn ghost" href="tel:+18102649399">Call (810) 264-9399</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick"><div class="wrap"><ul>
+    <li>Custom menus</li><li>Dietary needs welcomed</li><li>Setup, service &amp; cleanup</li><li>Intimate to large events</li>
+  </ul></div></div>
+
+  <section id="occasions">
+    <div class="wrap">
+      <h2>Find your occasion</h2>
+      <div class="orn"><i></i></div>
+      <p class="sub">Choose a category to see how we cater it. Don’t see yours? Just ask.</p>
+      <div class="tabs" role="tablist" aria-label="Occasion categories">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Weddings</button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Mitzvahs &amp; youth</button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Family milestones</button>
+        <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">Corporate &amp; community</button>
+      </div>
+      <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1"><div class="panel-grid">
+        <div class="item"><h3>Weddings</h3><p>Cocktail hours, plated dinners, family-style feasts, and late-night bites, timed to your day.</p></div>
+        <div class="item"><h3>Rehearsal dinners</h3><p>Relaxed or refined evenings that bring both families together the night before.</p></div>
+        <div class="item"><h3>Engagement parties</h3><p>Elegant bites and generous spreads to toast the news.</p></div>
+        <div class="item"><h3>Bridal showers</h3><p>Brunches and luncheons with lighter dishes, sweets, and room to mingle.</p></div>
+      </div></div>
+      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden><div class="panel-grid">
+        <div class="item"><h3>Bar &amp; bat mitzvahs</h3><p>Menus that delight every generation, with dietary and kosher-style requests planned in from the start.</p></div>
+        <div class="item"><h3>Sweet sixteens</h3><p>Festive menus for a young guest of honor and a crowd of every age.</p></div>
+        <div class="item"><h3>Quinceañeras</h3><p>Celebration-worthy dinners and dessert tables for a milestone birthday.</p></div>
+        <div class="item"><h3>Graduation parties</h3><p>Casual or elegant spreads that make the achievement feel as big as it is.</p></div>
+      </div></div>
+      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="panel-grid">
+        <div class="item"><h3>Birthday dinners</h3><p>Intimate tables or big celebrations, from a favorite family recipe to a multi-course meal.</p></div>
+        <div class="item"><h3>Anniversaries</h3><p>Special-occasion menus for couples, families, and the friends who gather around them.</p></div>
+        <div class="item"><h3>Baby showers</h3><p>Light, pretty menus for an afternoon of celebration.</p></div>
+        <div class="item"><h3>Holiday gatherings</h3><p>Seasonal menus for family celebrations and traditions.</p></div>
+        <div class="item"><h3>Celebrations of life</h3><p>Warm, comforting food served with care for families remembering someone they love.</p></div>
+      </div></div>
+      <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden><div class="panel-grid">
+        <div class="item"><h3>Corporate events</h3><p>Lunches, client dinners, and company milestones handled with polish and punctuality.</p></div>
+        <div class="item"><h3>Fundraisers &amp; galas</h3><p>Dependable food and a calm, organized team for evenings that matter.</p></div>
+        <div class="item"><h3>Office holiday parties</h3><p>Festive menus that make it easy to celebrate together.</p></div>
+        <div class="item"><h3>Major events</h3><p>Large community gatherings that need careful planning and seamless service.</p></div>
+      </div></div>
+      <p class="hint">Ready when you are. <a href="#plan">Request a quote</a> or <a href="tel:+18102649399">call (810) 264-9399</a>.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>The GreggEats way</h2>
+      <div class="orn"><i></i></div>
+      <div class="pillars">
+        <div><h3>Menus made for you</h3><p>No fixed packages. Every menu is designed around your guests, venue, and traditions.</p></div>
+        <div><h3>Thoughtful of every guest</h3><p>Vegetarian, vegan, gluten-free, and allergy-aware dishes are part of the plan from the start.</p></div>
+        <div><h3>Seamless service</h3><p>Delivery, setup, serving, and cleanup, so your attention stays on the people you love.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="wrap">
+      <h2>Request a quote</h2>
+      <div class="orn"><i></i></div>
+      <p class="sub">Tell us a little about your event and we’ll prepare your message. Nothing is sent until you tap a button.</p>
+      <div class="plan"><div class="plan-in">
+        <div class="fields">
+          <div class="full"><label for="fn">Your name</label><input id="fn" autocomplete="name" placeholder="Full name"></div>
+          <div class="full"><label for="fe">Type of event</label>
+            <select id="fe">
+              <option value="">Choose an occasion</option>
+              <option>wedding</option><option>rehearsal dinner</option><option>engagement party</option><option>bridal or baby shower</option>
+              <option>bar or bat mitzvah</option><option>sweet sixteen or quinceañera</option><option>graduation party</option>
+              <option>birthday or anniversary</option><option>holiday gathering</option><option>celebration of life</option>
+              <option>corporate event</option><option>fundraiser or major event</option><option>different kind of event</option>
+            </select></div>
+          <div><label for="fd">Event date</label><input id="fd" type="date"></div>
+          <div><label for="fg">Estimated guests</label><input id="fg" type="number" min="1" inputmode="numeric" placeholder="e.g. 120"></div>
+        </div>
+        <div class="preview" id="pv" aria-live="polite"></div>
+        <div class="cta">
+          <a class="btn dark" id="sms" href="sms:+18102649399">Text this to GreggEats</a>
+          <button class="btn line" id="cp" type="button">Copy message</button>
+        </div>
+        <p id="copied" role="status"></p>
+        <p class="note">Prefer to talk it through? <a href="tel:+18102649399">Call (810) 264-9399</a>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="orn"><i></i></div>
+      <ol class="steps">
+        <li><b>I</b><strong>Reach out</strong><span>Share your date, guest count, and venue.</span></li>
+        <li><b>II</b><strong>Shape the menu</strong><span>We tailor dishes to your tastes and budget.</span></li>
+        <li><b>III</b><strong>Confirm details</strong><span>Timeline, staffing, and setup settled ahead.</span></li>
+        <li><b>IV</b><strong>Celebrate</strong><span>We handle the food. You enjoy the day.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Good to know</h2>
+      <div class="orn"><i></i></div>
+      <div class="faq">
+        <details><summary>How far ahead should I reach out?</summary><p>As early as you can. Dates fill up, so call us as soon as you have one in mind and we’ll tell you what’s available.</p></details>
+        <details><summary>Can you cater dietary needs?</summary><p>Yes. Tell us about vegetarian, vegan, gluten-free, allergy, or kosher-style needs and we’ll build them into the menu.</p></details>
+        <details><summary>Do you handle setup and cleanup?</summary><p>Yes. We can take care of delivery, setup, service, and cleanup so you can focus on your guests.</p></details>
+        <details><summary>Can you cater at my venue?</summary><p>Share your venue and we’ll confirm the details with you. Call (810) 264-9399 to talk through your location.</p></details>
+        <details><summary>How big can an event be?</summary><p>From an intimate dinner to a large celebration. Tell us your guest count and we’ll plan around it.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let’s plan your celebration</h2>
+      <div class="orn"><i></i></div>
+      <a class="phone" href="tel:+18102649399">(810) 264-9399</a>
+      <address>620 Cherry Ave<br>Royal Oak, MI 48073</address>
+      <div class="cta">
+        <a class="btn" href="tel:+18102649399">Call now</a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=620+Cherry+Ave+Royal+Oak+MI+48073" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 GreggEats · 620 Cherry Ave, Royal Oak, MI 48073</footer>
+
+<div class="dock"><a href="tel:+18102649399">Call</a><a href="#plan">Request a quote</a></div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(t){
+    tabs.forEach(function(b){
+      var on=b===t; b.setAttribute('aria-selected',on);
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(b)});
+    b.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return; n=(n+tabs.length)%tabs.length; tabs[n].focus(); show(tabs[n]); e.preventDefault();
+    });
+  });
+  var fn=document.getElementById('fn'),fe=document.getElementById('fe'),fd=document.getElementById('fd'),fg=document.getElementById('fg'),
+      pv=document.getElementById('pv'),sms=document.getElementById('sms'),cp=document.getElementById('cp'),ok=document.getElementById('copied');
+  function msg(){
+    var who=fn.value.trim(), ev=fe.value, d=fd.value, g=fg.value;
+    var s='Hello GreggEats, ';
+    s+= who? 'this is '+who+'. ' : '';
+    s+='I’m interested in catering '+(ev? 'a '+ev : 'an event');
+    if(d){var p=d.split('-');s+=' on '+new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+    if(g){s+=' for about '+g+' guests'}
+    return s+'. Could we talk about menu options and availability?';
+  }
+  function update(){var m=msg();pv.textContent=m;sms.href='sms:+18102649399?&body='+encodeURIComponent(m)}
+  [fn,fe,fd,fg].forEach(function(el){el.addEventListener('input',update);el.addEventListener('change',update)});
+  cp.addEventListener('click',function(){
+    var m=msg(); function done(t){ok.textContent=t;setTimeout(function(){ok.textContent=''},3000)}
+    try{navigator.clipboard.writeText(m).then(function(){done('Message copied.')},function(){done('Select the message above to copy it.')})}
+    catch(e){done('Select the message above to copy it.')}
+  });
+  update();
+})();
+</script>
+</body>
+</html>
